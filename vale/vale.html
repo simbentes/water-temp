@@ -10,6 +10,8 @@
   @font-face { font-family: "JB"; font-weight: 700; src: url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
   @font-face { font-family: "JB"; font-weight: 800; src: url(fonts/jetbrains-mono-latin-800-normal.woff2) format("woff2"); }
 
+  @font-face { font-family: "ArchivoX"; font-weight: 100 900; font-stretch: 62% 125%;
+               src: url(fonts/archivo-latin-wdth-normal.woff2) format("woff2"); }
   @page { size: 210mm 99mm; margin: 0; }
   :root {
     --paper: #f4ecdd;
@@ -42,9 +44,9 @@
          display: flex; flex-direction: column; justify-content: space-between; }
   .kicker { font-size: 6.6pt; letter-spacing: .42em; text-transform: uppercase; opacity: .9; }
   .kicker b { color: var(--gold); font-weight: 700; }
-  .title { font-weight: 800; line-height: .86; letter-spacing: -.03em; }
-  .title .l1 { font-size: 47pt; display: block; }
-  .title .l2 { font-size: 47pt; display: block; color: var(--gold); }
+  .title { font-family: "ArchivoX", sans-serif; font-weight: 900; font-stretch: 125%; line-height: .9; letter-spacing: -.01em; }
+  .title .l1 { font-size: 34pt; display: block; }
+  .title .l2 { font-size: 34pt; display: block; color: var(--gold); }
   .title .l2 i { font-style: normal; color: var(--paper); }
   .for { font-size: 7pt; letter-spacing: .08em; line-height: 1.55; max-width: 92mm; }
   .for .what { display: block; font-size: 12.5pt; font-weight: 700; letter-spacing: -.01em;
