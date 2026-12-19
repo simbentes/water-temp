@@ -14,11 +14,11 @@
                src: url(fonts/archivo-latin-wdth-normal.woff2) format("woff2"); }
   @page { size: 210mm 99mm; margin: 0; }
   :root {
-    --paper: #f4ecdd;
-    --ink: #1f2a24;
-    --green: #1e3b2f;
-    --red: #8e2a2a;
-    --gold: #c9a24a;
+    --paper: #f8eef1;
+    --ink: #2a1638;
+    --green: #3b1a52;
+    --red: #c2337f;
+    --gold: #f3a6cf;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #d9d3c7; }
@@ -40,8 +40,8 @@
   .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
   /* ---------- left: art + title ---------- */
-  .art { position: relative; padding: 9mm 0 8mm 11mm; color: var(--paper);
-         display: flex; flex-direction: column; justify-content: space-between; }
+  .art { position: relative; padding: 0 0 0 11mm; color: var(--paper);
+         display: flex; flex-direction: column; justify-content: center; }
   .kicker { font-size: 6.6pt; letter-spacing: .42em; text-transform: uppercase; opacity: .9; }
   .kicker b { color: var(--gold); font-weight: 700; }
   .title { font-family: "ArchivoX", sans-serif; font-weight: 900; font-stretch: 125%; line-height: .9; letter-spacing: -.01em; }
@@ -54,26 +54,26 @@
   .for .what span { color: var(--gold); }
 
   /* ---------- right: details stub ---------- */
-  .stub { position: relative; padding: 9mm 9mm 8mm 9mm; display: flex; flex-direction: column; }
+  .stub { position: relative; padding: 0 9mm 14mm 9mm; display: flex; flex-direction: column; justify-content: center; }
   .stub::before { /* perforation */
     content: ""; position: absolute; left: 0; top: 5mm; bottom: 5mm;
-    border-left: 0.6mm dotted rgba(31,42,36,.45);
+    border-left: 0.6mm dotted rgba(42,22,56,.45);
   }
   .num { display: flex; justify-content: space-between; align-items: baseline;
          font-size: 6.4pt; letter-spacing: .3em; text-transform: uppercase; color: var(--red); }
   .num b { font-size: 9pt; letter-spacing: .05em; color: var(--ink); }
   .fields { margin-top: 6mm; display: grid; gap: 4.4mm; }
-  .field { font-size: 6.2pt; letter-spacing: .28em; text-transform: uppercase; color: rgba(31,42,36,.75); }
-  .field .line { display: block; height: 5mm; border-bottom: .25mm solid rgba(31,42,36,.55); }
-  .note { margin-top: auto; font-size: 6.3pt; line-height: 1.6; font-style: italic; color: rgba(31,42,36,.8); }
+  .field { font-size: 6.2pt; letter-spacing: .28em; text-transform: uppercase; color: rgba(42,22,56,.75); }
+  .field .line { display: block; height: 5mm; border-bottom: .25mm solid rgba(42,22,56,.55); }
+  .note { margin-top: auto; font-size: 6.3pt; line-height: 1.6; font-style: italic; color: rgba(42,22,56,.8); }
   .note b { font-style: normal; color: var(--red); font-weight: 700; }
   .kicker.sub { letter-spacing: .32em; opacity: .75; }
-  .to { margin-top: 11mm; font-size: 19pt; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .to { margin-top: 0; font-size: 19pt; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
   .to span { display: block; font-size: 6.4pt; font-weight: 400; letter-spacing: .32em;
-             text-transform: uppercase; color: rgba(31,42,36,.7); margin-bottom: 2mm; }
+             text-transform: uppercase; color: rgba(42,22,56,.7); margin-bottom: 2mm; }
   .from { margin-top: 5mm; font-size: 13pt; font-weight: 700; letter-spacing: -.02em; line-height: 1; color: var(--red); }
   .from span { display: block; font-size: 6.4pt; font-weight: 400; letter-spacing: .32em;
-               text-transform: uppercase; color: rgba(31,42,36,.7); margin-bottom: 1.6mm; }
+               text-transform: uppercase; color: rgba(42,22,56,.7); margin-bottom: 1.6mm; }
   .stamp { position: absolute; right: 8mm; bottom: 8mm; width: 22mm; height: 22mm; opacity: .9; }
 </style>
 </head>
@@ -105,51 +105,48 @@
     </defs>
 
     <!-- paper grain over the whole card -->
-    <rect width="2100" height="990" fill="#f4ecdd"/>
+    <rect width="2100" height="990" fill="#f8eef1"/>
     <rect width="2100" height="990" filter="url(#paper)"/>
 
     <!-- left panel: layered washes -->
     <g filter="url(#paint)">
-      <path d="M-40 -40 H1360 C1420 200 1340 380 1400 560 C1450 720 1370 860 1420 1040 H-40 Z" fill="#1e3b2f"/>
+      <path d="M-40 -40 H1360 C1420 200 1340 380 1400 560 C1450 720 1370 860 1420 1040 H-40 Z" fill="#3b1a52"/>
     </g>
     <g filter="url(#paint)" opacity=".85">
-      <path d="M-40 620 C260 560 520 700 820 640 C1050 600 1200 700 1340 680 L1380 1040 H-40 Z" fill="#163026"/>
+      <path d="M-40 620 C260 560 520 700 820 640 C1050 600 1200 700 1340 680 L1380 1040 H-40 Z" fill="#2b1240"/>
     </g>
     <g filter="url(#soft)" opacity=".55">
-      <ellipse cx="1080" cy="230" rx="260" ry="170" fill="#2f5a45"/>
-      <ellipse cx="250" cy="880" rx="330" ry="140" fill="#0f2119"/>
+      <ellipse cx="1080" cy="230" rx="260" ry="170" fill="#7a3590"/>
+      <ellipse cx="250" cy="880" rx="330" ry="140" fill="#1d0a2e"/>
     </g>
     <!-- burgundy & gold brush sweeps -->
     <g filter="url(#brush)">
-      <path d="M900 90 C1020 60 1180 70 1330 120" stroke="#8e2a2a" stroke-width="70" stroke-linecap="round" fill="none" opacity=".9"/>
-      <path d="M60 760 C300 720 520 745 760 720" stroke="#c9a24a" stroke-width="26" stroke-linecap="round" fill="none" opacity=".75"/>
-      <path d="M1060 930 C1180 900 1290 910 1370 880" stroke="#8e2a2a" stroke-width="44" stroke-linecap="round" fill="none" opacity=".8"/>
+      <path d="M900 90 C1020 60 1180 70 1330 120" stroke="#e0569b" stroke-width="70" stroke-linecap="round" fill="none" opacity=".9"/>
+      <path d="M60 760 C300 720 520 745 760 720" stroke="#f3a6cf" stroke-width="26" stroke-linecap="round" fill="none" opacity=".75"/>
+      <path d="M1060 930 C1180 900 1290 910 1370 880" stroke="#e0569b" stroke-width="44" stroke-linecap="round" fill="none" opacity=".8"/>
     </g>
     <!-- hair strands: curly on the left, straight on the right -->
     <g id="strands" fill="none" stroke-linecap="round"></g>
 
     <!-- gold flecks -->
-    <g id="flecks" fill="#c9a24a"></g>
+    <g id="flecks" fill="#f3a6cf"></g>
   </svg>
 
   <section class="art">
-    <div class="kicker">Vale prenda <b>✦</b> Natal 2026</div>
-    <h1 class="title"><span class="l1">ALISAMENTO</span><span class="l2">PERMANENTE<i>.</i></span></h1>
-    <div class="kicker sub">Cabelo liso, zero stress</div>
+    <h1 class="title"><span class="l1">ALISAMENTO</span><span class="l2">PERMANENTE</span></h1>
   </section>
 
   <section class="stub">
-    <div class="num">Vale nº <b>001</b></div>
     <div class="to"><span>para a</span>Mamã Leonor</div>
     <div class="from"><span>de</span>Simão</div>
     <svg class="stamp" viewBox="0 0 100 100">
       <defs><path id="c" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
-      <circle cx="50" cy="50" r="46" fill="none" stroke="#8e2a2a" stroke-width="2.2"/>
-      <circle cx="50" cy="50" r="30" fill="none" stroke="#8e2a2a" stroke-width="1"/>
-      <text font-family="JB" font-size="10" font-weight="700" letter-spacing="2.1" fill="#8e2a2a">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#e0569b" stroke-width="2.2"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#e0569b" stroke-width="1"/>
+      <text font-family="JB" font-size="10" font-weight="700" letter-spacing="2.1" fill="#e0569b">
         <textPath href="#c">FELIZ NATAL ✦ FELIZ NATAL ✦</textPath>
       </text>
-      <path d="M50 34 L54 46 L66 50 L54 54 L50 66 L46 54 L34 50 L46 46 Z" fill="#8e2a2a"/>
+      <path d="M50 34 L54 46 L66 50 L54 54 L50 66 L46 54 L34 50 L46 46 Z" fill="#e0569b"/>
     </svg>
   </section>
 </div>
@@ -161,7 +158,7 @@
   let s = 26; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const NS = "http://www.w3.org/2000/svg";
   const g = document.getElementById("strands");
-  const colors = ["#c9a24a", "#e8d9b5", "#c9a24a", "#f4ecdd", "#b88a3a"];
+  const colors = ["#f3a6cf", "#f9dcea", "#f3a6cf", "#f8eef1", "#c58be0"];
   for (let i = 0; i < 34; i++) {
     const base = 300 + i * 7.5 + r() * 6;
     const amp = 38 + r() * 40, freq = 0.018 + r() * 0.012, ph = r() * 6.28;
