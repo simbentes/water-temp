@@ -56,7 +56,7 @@
   .for .what span { color: var(--gold); }
 
   /* ---------- right: details stub ---------- */
-  .stub { position: relative; padding: 0 9mm 14mm 9mm; display: flex; flex-direction: column; justify-content: center; }
+  .stub { position: relative; padding: 9mm 9mm 0 9mm; display: flex; flex-direction: column; }
   .stub::before { /* perforation */
     content: ""; position: absolute; left: 0; top: 5mm; bottom: 5mm;
     border-left: 0.6mm dotted rgba(42,22,56,.45);
@@ -73,10 +73,12 @@
   .to { margin-top: 0; font-size: 23pt; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
   .to span { display: block; font-size: 6.4pt; font-weight: 400; letter-spacing: .32em;
              text-transform: uppercase; color: rgba(42,22,56,.7); margin-bottom: 2mm; }
-  .from { margin-top: 5mm; font-size: 13pt; font-weight: 700; letter-spacing: -.02em; line-height: 1; color: var(--red); }
+  .from { margin-top: 4mm; font-size: 13pt; font-weight: 700; letter-spacing: -.02em; line-height: 1; color: var(--red); }
   .from span { display: block; font-size: 6.4pt; font-weight: 400; letter-spacing: .32em;
                text-transform: uppercase; color: rgba(42,22,56,.7); margin-bottom: 1.6mm; }
-  .stamp { position: absolute; right: 8mm; bottom: 8mm; width: 22mm; height: 22mm; opacity: .9; }
+  .msg { margin-top: 1mm; }
+  .msg i { display: block; height: 7.6mm; border-bottom: .25mm solid rgba(42,22,56,.35); }
+  .stamp { position: absolute; right: 6mm; bottom: 6mm; width: 17mm; height: 17mm; opacity: .9; }
 </style>
 </head>
 <body>
@@ -143,6 +145,7 @@
   <section class="stub">
     <div class="to"><span>para a</span>Leonor</div>
     <div class="from"><span>de</span>Simão</div>
+    <div class="msg"><i></i><i></i><i></i><i></i><i></i></div>
     <svg class="stamp" viewBox="0 0 100 100">
       <defs><path id="c" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
       <circle cx="50" cy="50" r="46" fill="none" stroke="#e0569b" stroke-width="2.2"/>
