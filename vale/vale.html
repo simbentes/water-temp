@@ -4,28 +4,30 @@
 <meta charset="utf-8">
 <title>Vale de Natal — Alisamento Permanente</title>
 <style>
-  @font-face { font-family: "JB"; font-weight: 300; src: url(fonts/jetbrains-mono-latin-300-normal.woff2) format("woff2"); }
   @font-face { font-family: "JB"; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
-  @font-face { font-family: "JB"; font-weight: 400; font-style: italic; src: url(fonts/jetbrains-mono-latin-400-italic.woff2) format("woff2"); }
   @font-face { font-family: "JB"; font-weight: 700; src: url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
-  @font-face { font-family: "JB"; font-weight: 800; src: url(fonts/jetbrains-mono-latin-800-normal.woff2) format("woff2"); }
-
-  @font-face { font-family: "ArchivoX"; font-weight: 100 900; font-stretch: 62% 125%;
+  @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%;
                src: url(fonts/archivo-latin-wdth-normal.woff2) format("woff2"); }
-  @page { size: 210mm 99mm; margin: 0; }
+  @font-face { font-family: "Instrument"; font-style: italic; font-weight: 400;
+               src: url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); }
+
+  @page { size: 210mm 98.85mm; margin: 0; }
   :root {
     --paper: #f8eef1;
     --ink: #2a1638;
-    --green: #3b1a52;
-    --red: #c2337f;
-    --gold: #f3a6cf;
+    --magenta: #d6448d;
+    --pink: #f3a6cf;
+    --cream: #fdf2f7;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #d9d3c7; }
   body { font-family: "JB", ui-monospace, monospace; color: var(--ink);
          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @media screen { body { padding: 10mm; } .vale { box-shadow: 0 6px 30px rgba(0,0,0,.25); margin: auto; } }
-  @media print { html, body { background: none; } }
+  @media print { html, body { background: none; }
+    /* Chrome rounds the PDF page size; a page a hair shorter than the card avoids a white sliver */
+    html:has(body:not(.a4)), body:not(.a4) { height: 100%; overflow: hidden; } }
+
   /* vale.html#a4 → card centred on a landscape A4 sheet with crop marks */
   body.a4 { padding: 0; background: #fff; width: 297mm; height: 210mm;
             display: flex; align-items: center; justify-content: center; }
@@ -42,54 +44,38 @@
   .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
   /* ---------- left: art + title ---------- */
-  .art { position: relative; padding: 0 0 0 11mm; color: var(--paper);
-         display: flex; flex-direction: column; justify-content: center; }
-  .kicker { font-size: 6.6pt; letter-spacing: .42em; text-transform: uppercase; opacity: .9; }
-  .kicker b { color: var(--gold); font-weight: 700; }
-  .title { font-family: "ArchivoX", sans-serif; font-weight: 900; font-stretch: 125%; line-height: .9; letter-spacing: -.01em; }
-  .title .l1 { font-size: 34pt; display: block; }
-  .title .l2 { font-size: 34pt; display: block; color: var(--gold); }
-  .title .l2 i { font-style: normal; color: var(--paper); }
-  .for { font-size: 7pt; letter-spacing: .08em; line-height: 1.55; max-width: 92mm; }
-  .for .what { display: block; font-size: 12.5pt; font-weight: 700; letter-spacing: -.01em;
-               line-height: 1.15; margin-top: 1.2mm; }
-  .for .what span { color: var(--gold); }
+  .art { position: relative; padding: 41mm 0 0 11mm; }
+  .title { font-family: "Archivo", sans-serif; font-weight: 900; font-stretch: 125%;
+           font-size: 34.5pt; line-height: .9; letter-spacing: -.01em; color: var(--cream);
+           text-shadow: 0 .5mm 1.6mm rgba(20, 4, 32, .35); }
+  .title span { display: block; }
+  .title .pre { font-family: "Instrument", serif; font-style: italic; font-weight: 400; font-stretch: 100%;
+                font-size: 31pt; line-height: .8; letter-spacing: 0; color: var(--pink);
+                margin: 0 0 .4mm .4mm; }
+  .title .l2 { color: var(--pink); }
 
-  /* ---------- right: details stub ---------- */
-  .stub { position: relative; padding: 9mm 9mm 0 9mm; display: flex; flex-direction: column; }
-  .stub::before { /* perforation */
-    content: ""; position: absolute; left: 0; top: 5mm; bottom: 5mm;
-    border-left: 0.6mm dotted rgba(42,22,56,.45);
-  }
-  .num { display: flex; justify-content: space-between; align-items: baseline;
-         font-size: 6.4pt; letter-spacing: .3em; text-transform: uppercase; color: var(--red); }
-  .num b { font-size: 9pt; letter-spacing: .05em; color: var(--ink); }
-  .fields { margin-top: 6mm; display: grid; gap: 4.4mm; }
-  .field { font-size: 6.2pt; letter-spacing: .28em; text-transform: uppercase; color: rgba(42,22,56,.75); }
-  .field .line { display: block; height: 5mm; border-bottom: .25mm solid rgba(42,22,56,.55); }
-  .note { margin-top: auto; font-size: 6.3pt; line-height: 1.6; font-style: italic; color: rgba(42,22,56,.8); }
-  .note b { font-style: normal; color: var(--red); font-weight: 700; }
-  .kicker.sub { letter-spacing: .32em; opacity: .75; }
-  .to { margin-top: 0; font-size: 23pt; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
-  .to span { display: block; font-size: 6.4pt; font-weight: 400; letter-spacing: .32em;
-             text-transform: uppercase; color: rgba(42,22,56,.7); margin-bottom: 2mm; }
-  .from { margin-top: 4mm; font-size: 13pt; font-weight: 700; letter-spacing: -.02em; line-height: 1; color: var(--red); }
-  .from span { display: block; font-size: 6.4pt; font-weight: 400; letter-spacing: .32em;
-               text-transform: uppercase; color: rgba(42,22,56,.7); margin-bottom: 1.6mm; }
-  .title .l0 { display: block; font-size: 13pt; font-weight: 400; letter-spacing: .12em;
-               text-transform: uppercase; color: var(--gold); margin-bottom: 2.2mm; }
-  .msg { margin-top: 1mm; }
-  .msg i { display: block; height: 7.6mm; border-bottom: .25mm solid rgba(42,22,56,.35); }
-  .stamp { position: absolute; right: 6mm; bottom: 6mm; width: 17mm; height: 17mm; opacity: .9; }
+  /* ---------- right: names + lines to write on ---------- */
+  .stub { position: relative; padding: 10.5mm 9mm 0 9.5mm; display: flex; flex-direction: column; }
+  .label { font-size: 6pt; letter-spacing: .34em; text-transform: uppercase; color: rgba(42,22,56,.6); }
+  .name { font-family: "Instrument", serif; font-style: italic; line-height: .9; }
+  .to { font-size: 35pt; color: var(--ink); margin: .6mm 0 3.6mm -.4mm; }
+  .from { font-size: 20pt; color: var(--magenta); margin: .4mm 0 0 -.2mm; }
+  .msg { margin-top: .6mm; }
+  .msg i { display: block; height: 7.3mm; border-bottom: .22mm solid rgba(42,22,56,.3); }
+  .stamp { position: absolute; right: 5.5mm; bottom: 4.5mm; width: 18mm; height: 18mm;
+           transform: rotate(-14deg); opacity: .92; }
 </style>
 </head>
 <body>
 <div class="sheet">
 <i class="crop h" style="top:-.1mm;left:-10mm"></i><i class="crop v" style="left:-.1mm;top:-10mm"></i><i class="crop h" style="top:-.1mm;right:-10mm"></i><i class="crop v" style="right:-.1mm;top:-10mm"></i><i class="crop h" style="bottom:-.1mm;left:-10mm"></i><i class="crop v" style="left:-.1mm;bottom:-10mm"></i><i class="crop h" style="bottom:-.1mm;right:-10mm"></i><i class="crop v" style="right:-.1mm;bottom:-10mm"></i>
 <div class="vale">
+  <!-- 10 SVG units = 1 mm -->
   <svg class="bg" viewBox="0 0 2100 990" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <!-- painterly edge: tear the shape's border with noise -->
+      <path id="panel" d="M-40 -40 H1360 C1420 200 1340 380 1400 560 C1450 720 1370 860 1420 1040 H-40 Z"/>
+
+      <!-- torn, grainy paint edge -->
       <filter id="paint" x="-20%" y="-20%" width="140%" height="140%">
         <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="4" seed="7" result="n"/>
         <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
@@ -97,65 +83,99 @@
         <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.22" result="g2"/>
         <feComposite in="d" in2="g2" operator="in"/>
       </filter>
-      <!-- dry-brush stroke: streaky texture along x -->
-      <filter id="brush" x="-20%" y="-30%" width="140%" height="160%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.005 0.07" numOctaves="4" seed="11" result="s"/>
-        <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.45" result="streak"/>
-        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="5" result="w"/>
-        <feDisplacementMap in="SourceGraphic" in2="w" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/>
-        <feComposite in="d" in2="streak" operator="in"/>
+      <!-- watercolour wash: soft, bleeding edge with pigment grain -->
+      <filter id="wash" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="10" result="b"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.007 0.011" numOctaves="4" seed="21" result="n"/>
+        <feDisplacementMap in="b" in2="n" scale="140" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="8" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.8 1.25" result="g"/>
+        <feComposite in="d" in2="g" operator="in"/>
+      </filter>
+      <!-- slight hand wobble for the bristle strokes -->
+      <filter id="wobble" x="-10%" y="-60%" width="120%" height="220%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="9" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
       <filter id="paper">
         <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="2"/>
-        <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 0.16 0"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.2  0 0 0 0 0.3  0 0 0 0.13 0"/>
       </filter>
-      <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+
+      <mask id="inPanel" maskUnits="userSpaceOnUse" x="0" y="0" width="2100" height="990">
+        <use href="#panel" fill="#fff" filter="url(#paint)"/>
+      </mask>
+
+      <!-- hair colour: lilac where it's curly, a glossy highlight where it turns straight -->
+      <linearGradient id="hair" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1350" y2="0">
+        <stop offset="0"   stop-color="#a46ccf"/>
+        <stop offset=".42" stop-color="#e49bcb"/>
+        <stop offset=".7"  stop-color="#fde6f2"/>
+        <stop offset=".8"  stop-color="#f6b5d8"/>
+        <stop offset="1"   stop-color="#f3a6cf"/>
+      </linearGradient>
     </defs>
 
-    <!-- paper grain over the whole card -->
+    <!-- paper -->
     <rect width="2100" height="990" fill="#f8eef1"/>
     <rect width="2100" height="990" filter="url(#paper)"/>
 
-    <!-- left panel: layered washes -->
-    <g filter="url(#paint)">
-      <path d="M-40 -40 H1360 C1420 200 1340 380 1400 560 C1450 720 1370 860 1420 1040 H-40 Z" fill="#3b1a52"/>
-    </g>
-    <g filter="url(#paint)" opacity=".85">
-      <path d="M-40 620 C260 560 520 700 820 640 C1050 600 1200 700 1340 680 L1380 1040 H-40 Z" fill="#2b1240"/>
-    </g>
-    <g filter="url(#soft)" opacity=".55">
-      <ellipse cx="1080" cy="230" rx="260" ry="170" fill="#7a3590"/>
-      <ellipse cx="250" cy="880" rx="330" ry="140" fill="#1d0a2e"/>
-    </g>
-    <!-- burgundy & gold brush sweeps -->
-    <g filter="url(#brush)">
-      <path d="M900 90 C1020 60 1180 70 1330 120" stroke="#e0569b" stroke-width="70" stroke-linecap="round" fill="none" opacity=".9"/>
-      <path d="M60 760 C300 720 520 745 760 720" stroke="#f3a6cf" stroke-width="26" stroke-linecap="round" fill="none" opacity=".75"/>
-      <path d="M1060 930 C1180 900 1290 910 1370 880" stroke="#e0569b" stroke-width="44" stroke-linecap="round" fill="none" opacity=".8"/>
-    </g>
-    <!-- hair strands: curly on the left, straight on the right -->
-    <g id="strands" fill="none" stroke-linecap="round"></g>
+    <!-- painted panel -->
+    <use href="#panel" fill="#2e1442" filter="url(#paint)"/>
 
-    <!-- gold flecks -->
-    <g id="flecks" fill="#f3a6cf"></g>
+    <g mask="url(#inPanel)">
+      <!-- watercolour layers -->
+      <g filter="url(#wash)">
+        <ellipse cx="1060" cy="235" rx="360" ry="205" fill="#6c2d8f" opacity=".7"/>
+        <ellipse cx="420"  cy="170" rx="380" ry="150" fill="#47206a" opacity=".55"/>
+        <ellipse cx="1180" cy="820" rx="300" ry="160" fill="#8d2f7c" opacity=".45"/>
+        <ellipse cx="260"  cy="900" rx="460" ry="170" fill="#170622" opacity=".7"/>
+      </g>
+      <g filter="url(#paint)" opacity=".8">
+        <path d="M-40 760 C260 700 520 820 820 770 C1050 735 1200 815 1400 790 L1420 1040 H-40 Z" fill="#200b33"/>
+      </g>
+
+      <!-- bristle brush strokes (generated below) -->
+      <g id="strokes" filter="url(#wobble)"></g>
+
+      <!-- hair strands: curly on the left, sleek and straight on the right -->
+      <g id="strandsDark" fill="none" stroke-linecap="round"></g>
+      <g id="strands" fill="none" stroke-linecap="round"></g>
+
+      <g id="flecks"></g>
+      <g id="sparkles" fill="#fff4fa"></g>
+    </g>
   </svg>
 
   <section class="art">
-    <h1 class="title"><span class="l0">vale</span><span class="l1">ALISAMENTO</span><span class="l2">PERMANENTE</span></h1>
+    <h1 class="title"><span class="pre">vale</span><span>ALISAMENTO</span><span class="l2">PERMANENTE</span></h1>
   </section>
 
   <section class="stub">
-    <div class="to"><span>para a</span>Leonor</div>
-    <div class="from"><span>de</span>Simão</div>
+    <span class="label">para a</span>
+    <div class="name to">Leonor</div>
+    <span class="label">de</span>
+    <div class="name from">Simão</div>
     <div class="msg"><i></i><i></i><i></i><i></i><i></i></div>
+
     <svg class="stamp" viewBox="0 0 100 100">
-      <defs><path id="c" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
-      <circle cx="50" cy="50" r="46" fill="none" stroke="#e0569b" stroke-width="2.2"/>
-      <circle cx="50" cy="50" r="30" fill="none" stroke="#e0569b" stroke-width="1"/>
-      <text font-family="JB" font-size="10" font-weight="700" letter-spacing="2.1" fill="#e0569b">
-        <textPath href="#c">FELIZ NATAL ✦ FELIZ NATAL ✦</textPath>
-      </text>
-      <path d="M50 34 L54 46 L66 50 L54 54 L50 66 L46 54 L34 50 L46 46 Z" fill="#e0569b"/>
+      <defs>
+        <path id="ring" d="M50 50 m-37 0 a37 37 0 1 1 74 0 a37 37 0 1 1 -74 0"/>
+        <filter id="ink" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.32" numOctaves="2" seed="4" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.5" result="m"/>
+          <feComposite in="SourceGraphic" in2="m" operator="in"/>
+        </filter>
+      </defs>
+      <g filter="url(#ink)" fill="none" stroke="#d6448d">
+        <circle cx="50" cy="50" r="46" stroke-width="2.4"/>
+        <circle cx="50" cy="50" r="28.5" stroke-width="1.1"/>
+        <text font-family="JB" font-size="9.6" font-weight="700" fill="#d6448d" stroke="none">
+          <textPath href="#ring" textLength="228" lengthAdjust="spacing">FELIZ NATAL • FELIZ NATAL •</textPath>
+        </text>
+        <path d="M50 33 C51.5 45 55 48.5 67 50 C55 51.5 51.5 55 50 67 C48.5 55 45 51.5 33 50 C45 48.5 48.5 45 50 33 Z" fill="#d6448d" stroke="none"/>
+      </g>
     </svg>
   </section>
 </div>
@@ -163,37 +183,85 @@
 
 <script>
   if (location.hash === "#a4") document.body.classList.add("a4");
+
   // seeded RNG so every print looks identical
-  let s = 26; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  let seed = 26; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const NS = "http://www.w3.org/2000/svg";
-  const g = document.getElementById("strands");
-  const colors = ["#f3a6cf", "#f9dcea", "#f3a6cf", "#f8eef1", "#c58be0"];
-  for (let i = 0; i < 34; i++) {
-    const base = 300 + i * 7.5 + r() * 6;
-    const amp = 38 + r() * 40, freq = 0.018 + r() * 0.012, ph = r() * 6.28;
-    let d = "";
-    for (let x = -20; x <= 1400; x += 10) {
-      const t = Math.min(1, Math.max(0, x / 1150));        // 0 → curly, 1 → straight
-      const k = Math.pow(1 - t, 2.2);
-      const y = base + amp * k * Math.sin(freq * x * (1 + 0.6 * k) + ph) + 6 * k * Math.sin(0.09 * x + i);
-      d += (d ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+  const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const pt = (x, y) => x.toFixed(1) + " " + y.toFixed(1);
+
+  /* ---- dry-brush stroke made of individual bristles ---- */
+  const bez = (P, t) => { const m = 1 - t;
+    return [0, 1].map(k => m*m*m*P[0][k] + 3*m*m*t*P[1][k] + 3*m*t*t*P[2][k] + t*t*t*P[3][k]); };
+  function brush(P, w, color, op) {
+    const S = 90, pts = [], nrm = [];
+    for (let j = 0; j <= S; j++) pts.push(bez(P, j / S));
+    for (let j = 0; j <= S; j++) {
+      const a = pts[Math.max(0, j - 1)], b = pts[Math.min(S, j + 1)];
+      const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+      nrm.push([-dy / L, dx / L]);
     }
-    const p = document.createElementNS(NS, "path");
-    p.setAttribute("d", d);
-    p.setAttribute("stroke", colors[i % colors.length]);
-    p.setAttribute("stroke-width", (1 + r() * 2.2).toFixed(2));
-    p.setAttribute("opacity", (0.22 + r() * 0.4).toFixed(2));
-    g.appendChild(p);
+    const g = el("g", { opacity: op, fill: "none", "stroke-linecap": "round", stroke: color });
+    document.getElementById("strokes").appendChild(g);
+    g.appendChild(el("path", { d: "M" + pts.slice(Math.round(S * .12), Math.round(S * .8)).map(p => pt(p[0], p[1])).join(" L"),
+                               "stroke-width": (w * 0.45).toFixed(1), "stroke-linecap": "butt", opacity: .22 }));
+    const n = Math.round(w / 1.7);
+    for (let b = 0; b < n; b++) {
+      const u = (b + r()) / n * 2 - 1, e = u * u;            // -1..1 across the brush
+      const j0 = Math.floor(S * (r() * 0.05 + e * r() * 0.2));
+      const j1 = Math.ceil(S * (1 - r() * 0.12 - e * r() * 0.4));
+      const wig = r() * 6.28;
+      let d = "";
+      for (let j = j0; j <= j1; j++) {
+        const t = j / S, prof = 0.55 + 0.45 * Math.sin(Math.PI * t);
+        const off = u * w / 2 * prof + Math.sin(t * 9 + wig) * 1.3;
+        d += (d ? " L" : "M") + pt(pts[j][0] + nrm[j][0] * off, pts[j][1] + nrm[j][1] * off);
+      }
+      const a = { d, "stroke-width": (0.8 + r() * 2.8).toFixed(2), opacity: (0.35 + r() * 0.65).toFixed(2) };
+      if (r() < 0.55) a["stroke-dasharray"] = (50 + r() * 240).toFixed(0) + " " + (4 + r() * 22).toFixed(0);
+      g.appendChild(el("path", a));
+    }
   }
-  const f = document.getElementById("flecks");
-  for (let i = 0; i < 70; i++) {
-    const c = document.createElementNS(NS, "circle");
-    c.setAttribute("cx", (r() * 1360).toFixed(0));
-    c.setAttribute("cy", (r() * 990).toFixed(0));
-    c.setAttribute("r", (0.8 + r() * r() * 6).toFixed(1));
-    c.setAttribute("opacity", (0.3 + r() * 0.6).toFixed(2));
-    f.appendChild(c);
+  brush([[870, 62], [1010, 38], [1190, 52], [1340, 88]], 62, "#d6448d", .95);
+  brush([[40, 860], [220, 826], [430, 842], [660, 810]], 30, "#f3a6cf", .8);
+  brush([[880, 942], [1010, 918], [1200, 924], [1350, 896]], 40, "#d6448d", .85);
+
+  /* ---- hair: a curly lock that turns sleek and straight ---- */
+  function strands(target, N, stroke, opMin, opMax, wMin, wMax) {
+    const C = 232, Hs = 62, Hc = 98, X1 = 1120;
+    const g = document.getElementById(target);
+    for (let i = 0; i < N; i++) {
+      const u = (i + 0.5) / N - 0.5;
+      const amp = 20 + r() * 34, f = 0.016 + r() * 0.012, ph = r() * 6.28, f2 = 0.05 + r() * 0.03;
+      let d = "";
+      for (let x = -20; x <= 1480; x += 8) {
+        const t = Math.min(1, Math.max(0, x / X1)), s = t * t * (3 - 2 * t);
+        const k = Math.pow(1 - s, 1.5);                       // 1 = curly, 0 = straight
+        const y = C + u * 2 * (Hs + (Hc - Hs) * k) + k * (amp * Math.sin(f * x + ph) + 6 * Math.sin(f2 * x + i));
+        d += (d ? " L" : "M") + pt(x, y);
+      }
+      g.appendChild(el("path", { d, stroke,
+        "stroke-width": (wMin + r() * (wMax - wMin)).toFixed(2),
+        opacity: (opMin + r() * (opMax - opMin)).toFixed(2) }));
+    }
   }
+  strands("strandsDark", 14, "#6f3797", .45, .8, 2, 4.5);
+  strands("strands", 40, "url(#hair)", .3, .85, 1, 2.8);
+
+  /* ---- flecks & a few sparkles ---- */
+  const fl = document.getElementById("flecks");
+  for (let i = 0; i < 55; i++) {
+    const x = r() * 1360, y = r() * 990, rad = 0.8 + r() * r() * 5.5, c = r(), o = 0.3 + r() * 0.6;
+    if (x > 80 && x < 1280 && y > 380 && y < 730) continue;   // keep the title clean (no stray "full stops")
+    fl.appendChild(el("circle", { cx: x.toFixed(0), cy: y.toFixed(0), r: rad.toFixed(1),
+      fill: c < .7 ? "#f3a6cf" : "#fff1f8", opacity: o.toFixed(2) }));
+  }
+  const sp = document.getElementById("sparkles");
+  [[1255, 150, 17], [1135, 330, 9], [905, 168, 7], [330, 72, 8]].forEach(([x, y, s]) => {
+    const q = s * 0.14;
+    sp.appendChild(el("path", { d: `M${x} ${y - s} Q${x + q} ${y - q} ${x + s} ${y} Q${x + q} ${y + q} ${x} ${y + s}` +
+                                    ` Q${x - q} ${y + q} ${x - s} ${y} Q${x - q} ${y - q} ${x} ${y - s} Z` }));
+  });
 </script>
 </body>
 </html>
