@@ -26,12 +26,14 @@
          -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @media screen { body { padding: 10mm; } .vale { box-shadow: 0 6px 30px rgba(0,0,0,.25); margin: auto; } }
   @media print { html, body { background: none; } }
-  /* vale.html#a4 → card on top of an A4 sheet with a cut guide */
-  body.a4 { padding: 0; background: #fff; }
-  body.a4 .vale { box-shadow: none; }
-  body.a4 .cut { display: block; }
-  .cut { display: none; border-top: .3mm dashed #999; margin-top: 0; padding-top: 1.5mm;
-         font-size: 7pt; color: #888; letter-spacing: .2em; text-align: center; }
+  /* vale.html#a4 → card centred on a landscape A4 sheet with crop marks */
+  body.a4 { padding: 0; background: #fff; width: 297mm; height: 210mm;
+            display: flex; align-items: center; justify-content: center; }
+  body.a4 .vale { box-shadow: none; margin: 0; }
+  .sheet { position: relative; }
+  .crop { display: none; position: absolute; background: #777; }
+  body.a4 .crop { display: block; }
+  .crop.h { height: .2mm; width: 7mm; } .crop.v { width: .2mm; height: 7mm; }
 
   .vale {
     position: relative; width: 210mm; height: 99mm; overflow: hidden;
@@ -78,6 +80,8 @@
 </style>
 </head>
 <body>
+<div class="sheet">
+<i class="crop h" style="top:-.1mm;left:-10mm"></i><i class="crop v" style="left:-.1mm;top:-10mm"></i><i class="crop h" style="top:-.1mm;right:-10mm"></i><i class="crop v" style="right:-.1mm;top:-10mm"></i><i class="crop h" style="bottom:-.1mm;left:-10mm"></i><i class="crop v" style="left:-.1mm;bottom:-10mm"></i><i class="crop h" style="bottom:-.1mm;right:-10mm"></i><i class="crop v" style="right:-.1mm;bottom:-10mm"></i>
 <div class="vale">
   <svg class="bg" viewBox="0 0 2100 990" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -150,7 +154,7 @@
     </svg>
   </section>
 </div>
-<div class="cut">✂ &nbsp;cortar pela linha</div>
+</div>
 
 <script>
   if (location.hash === "#a4") document.body.classList.add("a4");
