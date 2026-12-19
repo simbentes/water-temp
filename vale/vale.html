@@ -43,8 +43,8 @@
   .kicker { font-size: 6.6pt; letter-spacing: .42em; text-transform: uppercase; opacity: .9; }
   .kicker b { color: var(--gold); font-weight: 700; }
   .title { font-weight: 800; line-height: .86; letter-spacing: -.03em; }
-  .title .l1 { font-size: 40pt; display: block; }
-  .title .l2 { font-size: 40pt; display: block; color: var(--gold); }
+  .title .l1 { font-size: 47pt; display: block; }
+  .title .l2 { font-size: 47pt; display: block; color: var(--gold); }
   .title .l2 i { font-style: normal; color: var(--paper); }
   .for { font-size: 7pt; letter-spacing: .08em; line-height: 1.55; max-width: 92mm; }
   .for .what { display: block; font-size: 12.5pt; font-weight: 700; letter-spacing: -.01em;
@@ -65,7 +65,11 @@
   .field .line { display: block; height: 5mm; border-bottom: .25mm solid rgba(31,42,36,.55); }
   .note { margin-top: auto; font-size: 6.3pt; line-height: 1.6; font-style: italic; color: rgba(31,42,36,.8); }
   .note b { font-style: normal; color: var(--red); font-weight: 700; }
-  .stamp { position: absolute; right: 7mm; bottom: 6.5mm; width: 17mm; height: 17mm; opacity: .9; }
+  .kicker.sub { letter-spacing: .32em; opacity: .75; }
+  .to { margin-top: 11mm; font-size: 23pt; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .to span { display: block; font-size: 6.4pt; font-weight: 400; letter-spacing: .32em;
+             text-transform: uppercase; color: rgba(31,42,36,.7); margin-bottom: 2mm; }
+  .stamp { position: absolute; right: 8mm; bottom: 8mm; width: 22mm; height: 22mm; opacity: .9; }
 </style>
 </head>
 <body>
@@ -124,21 +128,14 @@
   </svg>
 
   <section class="art">
-    <div class="kicker">Natal <b>✦</b> 2026 <b>✦</b> uma prenda para ti</div>
-    <h1 class="title"><span class="l1">VALE</span><span class="l2">PRENDA<i>.</i></span></h1>
-    <p class="for">Este vale é bom para
-      <span class="what">um <span>alisamento</span><br>permanente ✦</span>
-    </p>
+    <div class="kicker">Vale prenda <b>✦</b> Natal 2026</div>
+    <h1 class="title"><span class="l1">ALISAMENTO</span><span class="l2">PERMANENTE<i>.</i></span></h1>
+    <div class="kicker sub">Cabelo liso, zero stress</div>
   </section>
 
   <section class="stub">
-    <div class="num">Vale nº <b>001/26</b></div>
-    <div class="fields">
-      <label class="field">Para<span class="line"></span></label>
-      <label class="field">De<span class="line"></span></label>
-      <label class="field">Válido até<span class="line"></span></label>
-    </div>
-    <p class="note">Marca a data comigo —<br>eu levo-te e <b>eu pago</b>.<br>Cabelo liso, zero stress.</p>
+    <div class="num">Vale nº <b>001</b></div>
+    <div class="to"><span>para a</span>Leonor</div>
     <svg class="stamp" viewBox="0 0 100 100">
       <defs><path id="c" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
       <circle cx="50" cy="50" r="46" fill="none" stroke="#8e2a2a" stroke-width="2.2"/>
